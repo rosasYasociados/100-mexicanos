@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>100 Mexicanos Dijeron — Edición Familiar</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><div class="eyebrow">🎄 EDICIÓN FAMILIAR · ESPECIAL NAVIDEÑO 🎄</div><h1>100 Mexicanos Dijeron</h1><p>¡Piensa rápido, juega en equipo y diviértete en familia!</p></header>
+<main>
+<section class="teams">
+ <div class="team"><input id="nameA" value="EQUIPO A" aria-label="Nombre del equipo A"><div class="score" id="scoreA">0</div><div class="score-controls"><button class="button secondary" onclick="adjustScore('A',10)">+10</button><button class="button secondary" onclick="adjustScore('A',-10)">−10</button><button class="button danger" onclick="addStrike('A')">❌ Error</button></div></div>
+ <div class="vs">VS</div>
+ <div class="team"><input id="nameB" value="EQUIPO B" aria-label="Nombre del equipo B"><div class="score" id="scoreB">0</div><div class="score-controls"><button class="button secondary" onclick="adjustScore('B',10)">+10</button><button class="button secondary" onclick="adjustScore('B',-10)">−10</button><button class="button danger" onclick="addStrike('B')">❌ Error</button></div></div>
+</section>
+<section class="panel">
+ <div class="roundline"><span id="roundLabel">RONDA 1 DE 12</span><span id="category">🎉 VARIADAS</span></div>
+ <div class="question" id="question">Cargando pregunta…</div>
+ <div class="board" id="board"></div>
+ <div class="strikes" aria-label="Errores de la ronda"><span class="strike" id="x0">X</span><span class="strike" id="x1">X</span><span class="strike" id="x2">X</span></div>
+ <div class="controls">
+  <button class="button" onclick="revealAll()">👀 Revelar todo</button>
+  <button class="button green" onclick="awardRound('A')">Sumar ronda a Equipo A</button>
+  <button class="button green" onclick="awardRound('B')">Sumar ronda a Equipo B</button>
+  <button class="button secondary" onclick="nextQuestion()">Siguiente pregunta ➜</button>
+ </div>
+ <div class="controls"><button class="button secondary" onclick="resetStrikes()">Reiniciar errores</button><button class="button danger" onclick="resetGame()">Reiniciar juego</button><button class="button secondary" onclick="toggleFullscreen()">⛶ Pantalla completa</button></div>
+</section>
+<div class="bottom"><div class="info">Puntos visibles en el tablero: <strong id="roundPoints">0</strong></div><div class="info">Revela cada respuesta haciendo clic sobre ella. <strong>¡No vale hacer trampa! 😉</strong></div></div>
+<div class="footer">Juego familiar de entretenimiento, inspirado en los concursos de respuestas populares. Las respuestas y puntos son ficticios para jugar.</div>
+</main>
+<div class="modal" id="modal"><div class="modalbox"><h2 id="modalTitle">🎉 ¡Tenemos ganador!</h2><p id="modalText"></p><button class="button" onclick="closeModal()">¡A seguir jugando!</button></div></div>
+<script src="script.js" defer></script>
+</body></html>
